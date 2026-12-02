@@ -198,3 +198,5 @@ Tiber,Tiber
 "Midnight Blue","Midnight Blue"
 Valentino,Valentino
 Loulou,Loulou
+"The file %file_name% has an unsupported format.","The file %file_name% has an unsupported format."
+"The maximum number of files is %max%.","The maximum number of files is %max%."

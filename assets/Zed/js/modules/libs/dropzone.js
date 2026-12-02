@@ -18,6 +18,7 @@ export class Dropzone {
                 area: dropzone.querySelector(`${this.selector}__area`),
                 fileTemplate: dropzone.querySelector(`[data-id="${dropzone.dataset.template}"]`),
                 filesContainer: dropzone.querySelector(`${this.selector}__files`),
+                message: dropzone.querySelector(`${this.selector}__message`),
             };
 
             if (!data.input || !data.area) {
@@ -46,19 +47,21 @@ export class Dropzone {
 
     setFiles(files, data) {
         const max = Number(data.area.dataset.max);
-        const accept = data.input.getAttribute('accept');
+        const accept = data.input.getAttribute('accept') ?? '';
+        const selectedFiles = Array.from(files);
+        const allowedFiles = selectedFiles.filter((file) => this.#isFileTypeAllowed(file, accept));
+        const messages = selectedFiles
+            .filter((file) => !allowedFiles.includes(file))
+            .map((file) => (data.dropzone.dataset.unsupportedFormatMessage ?? '').replaceAll('%file_name%', file.name));
 
-        for (const file of Array.from(files)) {
+        if (allowedFiles.length && data.input.dataset.replace === 'true') {
+            this.#clearFiles(data);
+        }
+
+        for (const file of allowedFiles) {
             if (data.transfer.files.length >= max) {
-                console.warn(`The maximum number of files is ${this.max}`);
+                messages.push(data.dropzone.dataset.maxFilesMessage ?? '');
                 break;
-            }
-
-            const isFileTypeAllowed = file.type.split('/').some((type) => accept.includes(type));
-
-            if (!isFileTypeAllowed || !file.type) {
-                console.warn(`The file ${file.name} has an unsupported format`);
-                continue;
             }
 
             data.transfer.items.add(file);
@@ -66,6 +69,49 @@ export class Dropzone {
         }
 
         data.input.files = data.transfer.files;
+        this.#showMessages(messages, data);
+    }
+
+    #showMessages(messages, data) {
+        const text = messages.filter(Boolean).join(' ');
+
+        if (!data.message) {
+            if (text) {
+                console.warn(text);
+            }
+
+            return;
+        }
+
+        data.message.textContent = text;
+        data.message.hidden = !text;
+    }
+
+    #isFileTypeAllowed(file, accept) {
+        if (!accept.trim()) {
+            return true;
+        }
+
+        const fileName = file.name.toLowerCase();
+        const hasAcceptedExtension = accept
+            .split(',')
+            .map((type) => type.trim().toLowerCase())
+            .some((type) => type.startsWith('.') && fileName.endsWith(type));
+
+        if (hasAcceptedExtension) {
+            return true;
+        }
+
+        return Boolean(file.type) && file.type.split('/').some((type) => accept.includes(type));
+    }
+
+    #clearFiles(data) {
+        data.transfer.items.clear();
+        data.input.files = data.transfer.files;
+
+        if (data.filesContainer) {
+            data.filesContainer.replaceChildren();
+        }
     }
 
     addFileElement(file, data, index) {

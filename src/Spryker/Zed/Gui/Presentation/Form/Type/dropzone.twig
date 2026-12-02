@@ -1,5 +1,8 @@
-{% set readableFormats = input.vars.attr.accept | split('.') | reduce((carry, format) =>
-    "#{carry} #{format | upper}", '')
+{% set readableFormats = input.vars.attr.accept | default('') | split(',')
+    | map(type => type | trim)
+    | filter(type => type starts with '.')
+    | map(type => type | slice(1) | upper)
+    | join(', ')
 %}
 {% set max = input.vars.attr.max | default(0) %}
 
@@ -9,13 +12,16 @@
 %}
 
 {% block dropzone %}
-    <div data-template="input-dropzone-file" class="input-dropzone js-input-dropzone">
+    <div data-template="input-dropzone-file"
+         class="input-dropzone js-input-dropzone"
+         data-unsupported-format-message="{{ 'The file %file_name% has an unsupported format.' | trans }}"
+         data-max-files-message="{{ 'The maximum number of files is %max%.' | trans({ '%max%': max }) }}">
         {% block label %}
             {{ form_label(input) }}
         {% endblock %}
 
         {% block area %}
-            <div data-max="{{ max }}" class="input-dropzone__area js-input-dropzone__area">
+            <div data-max="{{ max }}" class="input-dropzone__area js-input-dropzone__area" data-qa="input-dropzone-area">
                 {% block content %}
                     {% block description %}
                         <div class="input-dropzone__description">
@@ -25,11 +31,13 @@
                                     '%size%': size,
                                 }) }}
                             </strong>
-                            <span>
-                                {{ 'Recommended to add a %types%' | trans({
-                                    '%types%': readableFormats,
-                                }) }}
-                            </span>
+                            {% if readableFormats | trim is not empty %}
+                                <span>
+                                    {{ 'Recommended to add a %types%' | trans({
+                                        '%types%': readableFormats,
+                                    }) }}
+                                </span>
+                            {% endif %}
                         </div>
                     {% endblock %}
 
@@ -51,8 +59,12 @@
             </div>
         {% endblock %}
 
+        {% block message %}
+            <p class="input-dropzone__message js-input-dropzone__message text-danger mb-0" role="alert" data-qa="input-dropzone-message" hidden></p>
+        {% endblock %}
+
         {% block files %}
-            <div class="input-dropzone__files js-input-dropzone__files"></div>
+            <div class="input-dropzone__files js-input-dropzone__files" data-qa="input-dropzone-files"></div>
         {% endblock %}
 
         {% block errors %}

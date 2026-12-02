@@ -30,15 +30,16 @@
         justify-content: center;
         align-items: center;
         flex-direction: column;
-        border: 2px dashed $green-default;
+        border: 2px dashed var(--ins-primary);
         height: 140px;
         padding: 10px;
         transition: border-color 0.5s ease;
         border-radius: 8px;
         gap: 10px;
 
-        &:hover {
-            border-color: $green-base;
+        &:hover,
+        &:focus-within {
+            background: color-mix(in sRGB, var(--ins-primary) 6%, transparent);
         }
     }
 
@@ -77,8 +78,8 @@
         gap: 5px;
         cursor: pointer;
         position: relative;
-        background: $grey-light2;
-        color: $ink-base;
+        background: var(--ins-tertiary-bg);
+        color: var(--ins-body-color);
         border-radius: 12px;
         padding: 0 30px 2px 8px;
         line-height: 22px;
@@ -90,8 +91,8 @@
         right: 0;
         bottom: 0;
         width: 24px;
-        background: $grey;
-        color: $white;
+        background: var(--ins-secondary-color);
+        color: var(--ins-body-bg);
         border-radius: 0 10px 10px 0;
         font-size: 14px;
         line-height: 24px;
