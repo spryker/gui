@@ -128,6 +128,8 @@ class GuiDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Shared\GuiExtension\Dependency\Plugin\NavigationPluginInterface>
      */
     protected function getDropdownNavigationPlugins(): array
