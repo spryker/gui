@@ -481,3 +481,7 @@ pre code {
     margin: 0;
     padding: 0 0 0 0.5rem;
 }
+
+[data-bs-toggle='tab'] {
+    cursor: pointer;
+}

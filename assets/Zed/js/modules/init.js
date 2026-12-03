@@ -79,6 +79,14 @@ $(document).ready(function () {
     /* Init Select2 combobox */
     select2combobox();
 
+    document.addEventListener('click', function (event) {
+        var link = event.target.closest('[data-bs-toggle="tab"] a[href^="#"]');
+
+        if (link && !link.matches('[data-bs-toggle="tab"]')) {
+            event.preventDefault();
+        }
+    });
+
     /* Init tabs */
     $('.tabs-container').each(function (index, item) {
         item.tabsInstance = new Tabs(item);
