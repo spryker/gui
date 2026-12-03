@@ -50,12 +50,13 @@ export class SearchableTable {
      * A table the server renders in one go - an import error list, say - sends no request naming which of
      * its columns are searchable, and the plugin holds every column searchable by default. Reading the
      * default would hide the global search box in favour of a row of column inputs which is never built,
-     * leaving the table with no search at all, so the ajax parameters are what decides.
+     * leaving the table with no search at all, so the ajax parameters are what decides. A client-side table
+     * loading its rows by ajax sends a request too, but one naming no columns, so it keeps the global box.
      *
      * @returns {boolean} Whether the table is searched by column.
      */
     hasSearchableColumns() {
-        if (!this.data.api.ajax.params()) {
+        if (!this.data.api.ajax.params()?.columns) {
             return false;
         }
 
