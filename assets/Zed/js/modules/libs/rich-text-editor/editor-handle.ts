@@ -50,7 +50,7 @@ export class RichTextEditorController implements RichTextEditorHandle {
 
     protected readonly cleanups: (() => void)[] = [];
 
-    protected readonly sourcePane: SourcePane;
+    readonly sourcePane: SourcePane;
 
     constructor(
         readonly textarea: HTMLTextAreaElement,

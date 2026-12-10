@@ -100,6 +100,7 @@ export const createRichTextEditor: RichTextEditorModule['createRichTextEditor'] 
             {
                 ariaLabel: labels.get('toolbar'),
                 sourceModeItemIds: [SOURCE_ITEM_ID, FULLSCREEN_ITEM_ID],
+                sourceModeActions: { insertText: (text) => createdController.sourcePane.insert(text) },
                 isSourceMode: () => createdController.isSourceMode(),
             },
         );

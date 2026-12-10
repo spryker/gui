@@ -52,6 +52,10 @@ export interface FeatureContext {
     showNotice(message: string): void;
 }
 
+export interface SourceModeActions {
+    insertText(text: string): void;
+}
+
 export interface ToolbarItemDefinition {
     readonly id: string;
     readonly label: string;
@@ -64,6 +68,7 @@ export interface ToolbarItemDefinition {
     /** The keyboard shortcut that runs the same command, in ProseMirror notation (e.g. `Mod-b`); shown in the tooltip. */
     readonly shortcut?: string;
     run(editor: Editor, value?: string): void;
+    runInSourceMode?(source: SourceModeActions, value?: string): void;
     isActive?(editor: Editor): boolean;
     /** Whether the command can run in the current state (e.g. undo with history); default: always. */
     isEnabled?(editor: Editor): boolean;

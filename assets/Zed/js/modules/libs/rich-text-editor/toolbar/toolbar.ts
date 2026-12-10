@@ -1,5 +1,5 @@
 import type { Editor } from '@tiptap/core';
-import type { ToolbarItemDefinition, ToolbarMenuItem } from '../types';
+import type { SourceModeActions, ToolbarItemDefinition, ToolbarMenuItem } from '../types';
 import { createItemButton } from './button';
 import { createIconElement } from './icons';
 import { ICON_CHEVRON_DOWN } from './tiptap-insert-icons';
@@ -13,6 +13,7 @@ export interface ToolbarOptions {
     readonly ariaLabel: string;
     /** The items that stay usable in source mode: the source toggle itself and fullscreen. */
     readonly sourceModeItemIds: readonly string[];
+    readonly sourceModeActions: SourceModeActions;
     isSourceMode(): boolean;
 }
 
@@ -157,7 +158,7 @@ export const renderToolbar = (
         for (const { item, element } of controls) {
             element.disabled =
                 !editor.isEditable ||
-                (isSourceMode && !options.sourceModeItemIds.includes(item.id)) ||
+                (isSourceMode && !options.sourceModeItemIds.includes(item.id) && item.runInSourceMode === undefined) ||
                 (!isSourceMode && item.isEnabled !== undefined && !item.isEnabled(editor));
 
             if (item.kind === 'toggle') {
@@ -174,7 +175,12 @@ export const renderToolbar = (
             return;
         }
 
-        item.run(editor, value);
+        if (options.isSourceMode() && item.runInSourceMode !== undefined) {
+            item.runInSourceMode(options.sourceModeActions, value);
+        } else {
+            item.run(editor, value);
+        }
+
         refresh();
     };
 
