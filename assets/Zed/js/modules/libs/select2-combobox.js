@@ -1,7 +1,15 @@
 'use strict';
 
+const { TabVariants } = require('./tabs/tab-variants');
+
 function select2combobox(selector) {
     var select2Selector = selector || '.spryker-form-select2combobox';
+
+    if (!selector) {
+        document.addEventListener(TabVariants.CHANGE_EVENT, (event) => {
+            select2combobox($(event.target).find(select2Selector).not('.select2-hidden-accessible'));
+        });
+    }
 
     $(select2Selector).each(function (index, element) {
         var select2InitOptions = {};

@@ -1,0 +1,16 @@
+<div class="js-tab-variants"
+     data-tab-variant-trigger="{{ trigger }}"
+     data-tab-variant-value="{{ value }}"
+     data-tab-variant-url="{{ url }}"
+     data-tab-variant-url-parameter="{{ urlParameter | default('value') }}">
+    <div class="js-tab-variants-content">
+        {% block content %}{% endblock %}
+    </div>
+    <div class="js-tab-variants-spinner spinner-border spinner-border-sm" aria-hidden="true" hidden></div>
+    <template class="js-tab-variants-load-error">
+        <div class="alert alert-danger" role="alert">
+            <p>{{ errorMessage | default('The tab content could not be loaded.') | trans }}</p>
+            <button type="button" class="js-tab-variants-retry btn btn-secondary btn-sm">{{ retryLabel | default('Try again') | trans }}</button>
+        </div>
+    </template>
+</div>
